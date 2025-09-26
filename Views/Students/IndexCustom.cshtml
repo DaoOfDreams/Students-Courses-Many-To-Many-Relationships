@@ -1,0 +1,40 @@
+﻿@model IEnumerable<StudentsViewModel>
+@{
+    ViewData["Title"] = "Students";
+}
+
+<h2>Students</h2>
+<hr/>
+
+
+<table class="table table-bordered table-striped align-middle">
+    <thead>
+        <tr>
+            <th>Name</th>
+            <th>Course Titles</th>
+        </tr>
+    </thead>
+    <tbody>
+    @foreach (var s in Model)
+    {
+        <tr>
+            <td>@s.Name</td>
+            <td>
+                @if (s.Courses == null || s.Courses.Count == 0)
+                {
+                    <span class="text-muted">No courses</span>
+                }
+                else
+                {
+                    foreach (var c in s.Courses) 
+                    {
+                        <span class="badge bg-secondary me-1 mb-1">
+                            @(!string.IsNullOrWhiteSpace(c.Text) ? c.Text : $"Course #{c.Value}")
+                        </span>
+                    }
+                }
+            </td>
+        </tr>
+     }
+     </tbody>
+</table>
